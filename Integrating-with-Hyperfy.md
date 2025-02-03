@@ -34,7 +34,7 @@ let sendHeartbeats = false;
 
 let time = 0;
 app.on('update', delta => {
-  if (!sendHeartbeats) return;
+  if (!sendHeartbeats || world.isServer) return;
 
   time += delta;
   if (time > 4.5) {
